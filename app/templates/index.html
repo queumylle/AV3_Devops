@@ -3,34 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projeto 0 — CRUD com PostgreSQL na Aiven</title>
+  <title>Reservas de Salas</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <main>
-    <h1>Equipamentos do Laboratório</h1>
-    <p class="sub">Controle de empréstimo e manutenção. Dados guardados no PostgreSQL gerenciado da Aiven.</p>
+    <h1>Reservas de Salas</h1>
+    <p class="sub">Agenda de reservas de salas. Dados guardados no PostgreSQL gerenciado da Aiven.</p>
 
-  <form method="post" action="{{ url_for('criar') }}" class="card">
-    <label>Nome <input name="nome" required maxlength="120"></label>
-    <label>Categoria <input name="categoria" maxlength="60" placeholder="Ex.: notebook, projetor"></label>
-    <label>Status
-      <select name="status">
-        {% for s in status %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
-      </select>
-    </label>
-    <button type="submit">Adicionar</button>
-  </form>
+    <form method="post" action="{{ url_for('criar') }}" class="card">
+      <label>Sala <input name="sala" required maxlength="80" placeholder="Ex.: Sala 101, Laboratório 2"></label>
+      <label>Responsável <input name="responsavel" required maxlength="120"></label>
+      <label>Data <input type="date" name="data_reserva" required></label>
+      <label>Horário de início <input type="time" name="horario_inicio" required></label>
+      <label>Horário de fim <input type="time" name="horario_fim" required></label>
+      <label>Status
+        <select name="status">
+          {% for s in status %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="submit">Reservar</button>
+    </form>
 
     {% if itens %}
     <ul class="lista">
       {% for item in itens %}
       <li class="card">
-      <div>
-        <strong>{{ item.nome }}</strong>
-        <p>{{ item.categoria }} · <em>{{ item.status }}</em></p>
-        <small>#{{ item.id }} · {{ item.criado_em.strftime('%d/%m/%Y %H:%M') }}</small>
-      </div>
+        <div>
+          <strong>{{ item.sala }}</strong>
+          <p>{{ item.responsavel }} · <em>{{ item.status }}</em></p>
+          <p>{{ item.data_reserva.strftime('%d/%m/%Y') }} · {{ item.horario_inicio.strftime('%H:%M') }} às {{ item.horario_fim.strftime('%H:%M') }}</p>
+          <small>#{{ item.id }} · criada em {{ item.criado_em.strftime('%d/%m/%Y %H:%M') }}</small>
+        </div>
         <div class="acoes">
           <a href="{{ url_for('editar', item_id=item.id) }}">Editar</a>
           <form method="post" action="{{ url_for('excluir', item_id=item.id) }}">
@@ -41,7 +45,7 @@
       {% endfor %}
     </ul>
     {% else %}
-    <p class="vazio">Nenhum item ainda. Adicione o primeiro acima.</p>
+    <p class="vazio">Nenhuma reserva ainda. Adicione a primeira acima.</p>
     {% endif %}
   </main>
 </body>

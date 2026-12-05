@@ -1,12 +1,13 @@
 """
-Aplicação CRUD — modelo do Projeto 0.
+Aplicação CRUD — Reservas de salas (Projeto 0).
 
-Tema padrão: lista de itens (título + descrição). A equipe adapta o tema
-(equipamentos, estoque, reservas...) trocando os nomes de campos em db.py e
-nos templates, mantendo as quatro operações de CRUD e o /healthz.
+Entidade principal: reserva de sala, com seis campos próprios: sala,
+responsável, data, horário de início, horário de fim e status.
+Mantém as quatro operações de CRUD e o /healthz.
 """
 
 import logging
+from datetime import date, time
 
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 
@@ -15,18 +16,28 @@ import db
 app = Flask(__name__)
 app.logger.setLevel(logging.INFO)
 
-STATUS = ["disponível", "emprestado", "manutenção"]
+STATUS = ["pendente", "confirmada", "cancelada"]
 
 
 def ler_formulario():
-    nome = request.form.get("nome", "").strip()
-    categoria = request.form.get("categoria", "").strip()
-    status = request.form.get("status", "disponível")
-    if not nome:
-        abort(400, "O nome é obrigatório.")
+    sala = request.form.get("sala", "").strip()
+    responsavel = request.form.get("responsavel", "").strip()
+    status = request.form.get("status", "pendente")
+    if not sala:
+        abort(400, "A sala é obrigatória.")
+    if not responsavel:
+        abort(400, "O responsável é obrigatório.")
     if status not in STATUS:
         abort(400, "Status inválido.")
-    return nome, categoria, status
+    try:
+        data_reserva = date.fromisoformat(request.form.get("data_reserva", ""))
+        horario_inicio = time.fromisoformat(request.form.get("horario_inicio", ""))
+        horario_fim = time.fromisoformat(request.form.get("horario_fim", ""))
+    except ValueError:
+        abort(400, "Data ou horário inválido.")
+    if horario_fim <= horario_inicio:
+        abort(400, "O horário de fim deve ser depois do início.")
+    return sala, responsavel, data_reserva, horario_inicio, horario_fim, status
 
 
 @app.before_request
@@ -75,8 +86,11 @@ def api_itens():
         [
             {
                 "id": i["id"],
-                "nome": i["nome"],
-                "categoria": i["categoria"],
+                "sala": i["sala"],
+                "responsavel": i["responsavel"],
+                "data_reserva": i["data_reserva"].isoformat(),
+                "horario_inicio": i["horario_inicio"].strftime("%H:%M"),
+                "horario_fim": i["horario_fim"].strftime("%H:%M"),
                 "status": i["status"],
                 "criado_em": i["criado_em"].isoformat(),
             }

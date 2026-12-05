@@ -3,22 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Editar equipamento #{{ item.id }}</title>
+  <title>Editar reserva #{{ item.id }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <main>
-    <h1>Editar equipamento #{{ item.id }}</h1>
+    <h1>Editar reserva #{{ item.id }}</h1>
     <form method="post" action="{{ url_for('atualizar', item_id=item.id) }}" class="card">
-    <label>Nome <input name="nome" required maxlength="120" value="{{ item.nome }}"></label>
-    <label>Categoria <input name="categoria" maxlength="60" value="{{ item.categoria }}"></label>
-    <label>Status
-    <select name="status">
-    {% for s in status %}
-    <option value="{{ s }}" {% if s == item.status %}selected{% endif %}>{{ s }}</option>
-    {% endfor %}
-    </select>
-    </label>
+      <label>Sala <input name="sala" required maxlength="80" value="{{ item.sala }}"></label>
+      <label>Responsável <input name="responsavel" required maxlength="120" value="{{ item.responsavel }}"></label>
+      <label>Data <input type="date" name="data_reserva" required value="{{ item.data_reserva.isoformat() }}"></label>
+      <label>Horário de início <input type="time" name="horario_inicio" required value="{{ item.horario_inicio.strftime('%H:%M') }}"></label>
+      <label>Horário de fim <input type="time" name="horario_fim" required value="{{ item.horario_fim.strftime('%H:%M') }}"></label>
+      <label>Status
+        <select name="status">
+          {% for s in status %}
+          <option value="{{ s }}" {% if s == item.status %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
       <button type="submit">Salvar</button>
       <a href="{{ url_for('index') }}">Cancelar</a>
     </form>
