@@ -1,5 +1,20 @@
 # Projeto 0 — CRUD sobre PostgreSQL gerenciado (Aiven + Terraform)
 
+## Tema: Reservas de Salas
+
+Aplicação CRUD para registrar reservas de salas. Cada reserva tem seis campos próprios:
+
+| Campo | Tipo no banco | Descrição | Exemplo |
+|---|---|---|---|
+| `sala` | texto | Nome ou número da sala reservada | Sala 101 |
+| `responsavel` | texto | Pessoa que fez a reserva | Maria Souza |
+| `data_reserva` | data (`DATE`) | Dia da reserva | 10/12/2026 |
+| `horario_inicio` | hora (`TIME`) | Hora em que a reserva começa | 08:00 |
+| `horario_fim` | hora (`TIME`) | Hora em que a reserva termina (depois do início) | 10:00 |
+| `status` | texto (lista) | Situação da reserva: pendente, confirmada ou cancelada | confirmada |
+
+Cada campo aparece no banco (tabela `reservas`), no formulário, na listagem, na edição, na API (`/api/itens`) e nos testes. Os campos `data_reserva`, `horario_inicio` e `horario_fim` não são texto.
+
 Repositório-modelo da turma. A equipe usa este código como ponto de partida,
 adapta o tema e entrega até **04/12/2026**. O enunciado completo, a rubrica e
 o roteiro semanal estão no documento do projeto, fornecido pelo professor.
