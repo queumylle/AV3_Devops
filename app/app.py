@@ -1,11 +1,3 @@
-"""
-Aplicação CRUD — Reservas de salas (Projeto 0).
-
-Entidade principal: reserva de sala, com seis campos próprios: sala,
-responsável, data, horário de início, horário de fim e status.
-Mantém as quatro operações de CRUD e o /healthz.
-"""
-
 import logging
 from datetime import date, time
 
