@@ -1,4 +1,3 @@
-"""Acesso ao PostgreSQL da Aiven. Toda a lógica de SQL fica aqui."""
 
 import os
 
@@ -11,7 +10,6 @@ COLUNAS = "id, sala, responsavel, data_reserva, horario_inicio, horario_fim, sta
 
 
 def get_connection():
-    """Abre uma conexão nova. A URI vem da variável de ambiente AIVEN_DB_URL."""
     url = os.environ.get("AIVEN_DB_URL")
     if not url:
         raise RuntimeError("AIVEN_DB_URL não configurada")
@@ -19,7 +17,6 @@ def get_connection():
 
 
 def ensure_schema():
-    """Cria a tabela na primeira vez que o app é usado."""
     global _schema_ready
     if _schema_ready:
         return
